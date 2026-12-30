@@ -1,4 +1,4 @@
-ALTER TABLE modules ADD COLUMN creator_id TEXT;
+ALTER TABLE modules ADD COLUMN creator_id UUID;
 
 ALTER TABLE module_generation_status ENABLE ROW LEVEL SECURITY;
 
