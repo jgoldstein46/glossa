@@ -170,7 +170,7 @@ describe("generateModule", () => {
     vi.clearAllMocks();
 
     const openaiModule = await import("@/lib/openai/client");
-    openaiMock = openaiModule.openai as typeof openaiMock;
+    openaiMock = openaiModule.openai as unknown as typeof openaiMock;
 
     const audioModule = await import("@/lib/services/audioGeneration");
     audioMock = audioModule as unknown as typeof audioMock;
