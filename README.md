@@ -1,45 +1,34 @@
-# TutorTalk
+# Glossa
 
-AI-Powered Language Learning. Master a language by talking about what you love.
+A web app that turns a topic and a language into a short audio course with quizzes.
 
-## Features
+<!-- SCREENSHOT: module player or quiz page -->
 
-- Topic-Based Learning
-- Smart AI Tutor
-- Instant Feedback
-- Global Context
+## What it does
 
-## Getting Started
+- Generates a five-section module from a title and language
+- Narrates each section
+- Quizzes you by multiple choice and spoken (or typed) answers, with feedback on the open-ended ones
+- Saves progress and ends with a recap
 
-First, run the development server:
+## How it works
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Next.js, TypeScript and Supabase (Postgres, auth, storage, realtime). OpenAI writes the modules and grades answers. ElevenLabs handles narration and transcription.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Credits
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Started as a group hackathon project, [flowgladhack_tutor](https://github.com/rirachii/flowgladhack_tutor), with Rohan Mishra and Michelle Weng. This fork is my continued version.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+I built the module dashboard and player, voice input, recap page, live generation status, create-module dialog, API ownership checks and generation tests.
 
-## Learn More
+## Run it
 
-To learn more about Next.js, take a look at the following resources:
+1. `pnpm install`
+2. In a new Supabase project:
+   - Run the files in `supabase/migrations` in order
+   - Enable email sign-in, and Google too if you want it (add `/auth/callback` on your site URL as a redirect URL)
+   - For narration, create a `glossa-modules` storage bucket. Signed-in users need policies to upload, replace and read files in it, and module owners need an `UPDATE` policy on `sections`. The migrations don't add these yet; without them modules still work, but have no audio.
+3. In `.env.local`, set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `OPENAI_API_KEY` and `ELEVENLABS_API_KEY`. Optional: `NEXT_PUBLIC_SITE_URL` (Google sign-in redirect, defaults to `http://localhost:3000`) and `SUPABASE_SERVICE_ROLE_KEY` (only used by some files in `scripts/`)
+4. `pnpm dev`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Tests: `pnpm test`
