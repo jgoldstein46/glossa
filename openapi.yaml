@@ -67,6 +67,8 @@ components:
           type: string
         difficulty:
           $ref: "#/components/schemas/Difficulty"
+        language:
+          type: string
         estimated_duration_mins:
           type: integer
         thumbnail_url:
@@ -87,6 +89,7 @@ components:
           description,
           topic,
           difficulty,
+          language,
           estimated_duration_mins,
           is_published,
           created_at,

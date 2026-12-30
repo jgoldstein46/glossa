@@ -29,6 +29,7 @@ export type Module = {
   description: string;
   topic: string;
   difficulty: Difficulty;
+  language: string;
   estimated_duration_mins: number;
   thumbnail_url?: string;
   is_published: boolean;
